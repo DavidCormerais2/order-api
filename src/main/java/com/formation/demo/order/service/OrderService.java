@@ -1,6 +1,7 @@
 package com.formation.demo.order.service;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,12 +41,14 @@ public class OrderService {
     public List<Order> searchOrders(
             String customerName,
             OrderStatus status,
+            LocalDateTime date,
             BigDecimal minAmount,
             BigDecimal maxAmount) {
         return orderRepository.findAll().stream()
                 .filter(order -> customerName == null ||
                         order.customerName().toLowerCase()
                                 .contains(customerName.toLowerCase()))
+                .filter(order -> date == null || order.createdAt().isEqual(date))
                 .filter(order -> status == null || order.status() == status)
                 .filter(order -> minAmount == null ||
                         order.totalAmount().compareTo(minAmount) >= 0)

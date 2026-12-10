@@ -1,6 +1,7 @@
 package com.formation.demo.order.controllers;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -57,11 +58,13 @@ public class OrderController {
     public List<Order> searchOrders(
             @RequestParam(required = false) String customerName,
             @RequestParam(required = false) OrderStatus status,
+            @RequestParam(required = false) LocalDateTime date,
             @RequestParam(required = false) BigDecimal minAmount,
             @RequestParam(required = false) BigDecimal maxAmount) {
         return OrderService.searchOrders(
                 customerName,
                 status,
+                date,
                 minAmount,
                 maxAmount);
     }
